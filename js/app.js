@@ -2,7 +2,7 @@ import { CONFIG } from './config.js';
 import { formatBRL } from './money.js';
 import * as Cart from './cart.js';
 import { slotsFor, validate, waLink, reservationText, orderText, parseLocalDate } from './reserve.js';
-import { STEPS, STATUS, next, nextLabel, makeCode } from './order.js';
+import { next, nextLabel, makeCode, statusText } from './order.js';
 import { art, heroChapa, stepArt } from './art.js';
 
 const $ = s => document.querySelector(s);
@@ -37,6 +37,7 @@ function renderInfo() {
     `<tr class="${d === today ? 'today' : ''} ${CONFIG.hours[d].length ? '' : 'off'}"><td>${DAYS[d]}</td><td>${fmtHoursHTML(CONFIG.hours[d])}</td></tr>`).join('');
   $('#endereco').textContent = CONFIG.address;
   $('#insta').textContent = CONFIG.instagram;
+  $('#max-party').textContent = `Pelo botão Reservar, para até ${CONFIG.maxParty} pessoas`;
 }
 
 /* ---------- abertura e preparo ---------- */
@@ -86,8 +87,11 @@ $('#tabs').addEventListener('keydown', e => {
 });
 $('#pratos').addEventListener('click', e => {
   const b = e.target.closest('[data-add]'); if (!b) return;
-  setCart(Cart.add(cart, b.dataset.add));
-  document.dispatchEvent(new CustomEvent('bb:added', { detail: b }));
+  const id = b.dataset.add, rect = b.getBoundingClientRect(), hadFocus = document.activeElement === b;
+  setCart(Cart.add(cart, id));
+  const nb = document.querySelector(`#pratos [data-add="${id}"]`);
+  if (nb && hadFocus) nb.focus({ preventScroll: true });
+  document.dispatchEvent(new CustomEvent('bb:added', { detail: { rect } }));
 });
 
 /* ---------- sacola e barra ---------- */
@@ -147,12 +151,14 @@ function renderSacola() {
   } else {
     title.textContent = 'Seu pedido';
     const s = order.step;
-    const help = order.mode === 'retirar' && s === 'pago' ? 'Ao chegar no balcão, toque em “Cheguei” e mostre o código.' : 'Mostre este código ao garçom.';
+    const help = order.mode === 'retirar'
+      ? (s === 'pago' ? 'Ao chegar no balcão, toque em “Cheguei” e mostre o código.' : 'Mostre este código no balcão.')
+      : 'Mostre este código ao garçom.';
     body.innerHTML = `<p class="code" aria-label="Código do pedido ${order.code}">${order.code}</p><p style="text-align:center;color:var(--mute)">${help}</p>
       ${trackHTML()}
-      <p class="status" role="status">${esc(STATUS[s])}</p>
+      <p class="status" role="status">${esc(statusText(s, order.mode))}</p>
       ${s === 'pago' ? `<button class="btn btn-brasa btn-full" type="button" data-step-next style="margin-top:16px">${nextLabel('pago')}</button>` : ''}
-      ${s === 'pronto' ? `<button class="btn btn-dark btn-full" type="button" data-new-order style="margin-top:16px">Fazer outro pedido</button>` : ''}
+      <button class="btn btn-dark btn-full" type="button" data-new-order style="margin-top:${s === 'pago' ? 10 : 16}px">${Cart.count(cart) ? `Fazer outro pedido (${Cart.count(cart)} na sacola)` : 'Fazer outro pedido'}</button>
       ${WHATS ? `<a class="btn btn-full" style="margin-top:10px;background:#EDE2D1;color:var(--ink)" target="_blank" rel="noopener" href="${esc(waLink(WHATS, orderText(order, Cart.lines(order.items, D), Cart.totalCents(order.items, D), CONFIG)))}">Enviar pedido pelo WhatsApp</a>` : ''}
       <p class="sim">Demonstração: os status avançam sozinhos para mostrar como seria.</p>`;
   }
@@ -179,8 +185,11 @@ $('#sacola').addEventListener('click', e => {
   if (t.closest('[data-step-back]')) { order.step = 'sacola'; return renderSacola(); }
   if (t.closest('[data-new-order]')) { order.timers.forEach(clearTimeout); order = { step: 'sacola', mode: 'mesa', code: '', timers: [] }; return renderSacola(); }
   const m = t.closest('[data-minus]'), p = t.closest('[data-plus]');
-  if (m) setCart(Cart.remove(cart, m.dataset.minus));
-  if (p) setCart(Cart.add(cart, p.dataset.plus));
+  if (!m && !p) return;
+  const id = (m || p).dataset[m ? 'minus' : 'plus'];
+  setCart(m ? Cart.remove(cart, id) : Cart.add(cart, id));
+  const back = $(`#sacola [data-${m ? 'minus' : 'plus'}="${id}"]`) || $(`#sacola [data-plus="${id}"]`) || $('#sacola [data-step-next]') || $('#sacola [data-close]');
+  back?.focus({ preventScroll: true });
 });
 $('#sacola').addEventListener('change', e => { if (e.target.name === 'modo') order.mode = e.target.value; });
 

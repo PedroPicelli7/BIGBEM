@@ -17,6 +17,14 @@ export const STATUS = {
   pronto: 'Pronto! Já está a caminho da sua mesa.'
 };
 
+const STATUS_PICKUP = {
+  pago: 'Pago. Avise quando chegar e a cozinha começa.',
+  chegou: 'Recebemos seu aviso. Seu pedido vai para a chapa.',
+  'na-chapa': 'Na chapa! Seu pedido está sendo preparado.',
+  pronto: 'Pronto! Retire no balcão com seu código.'
+};
+export const statusText = (step, mode) => (mode === 'retirar' ? STATUS_PICKUP : STATUS)[step] || '';
+
 export function makeCode(seed) {
   let x = (Math.abs(Math.floor(seed)) * 2654435761 + 12345) % 1679616; // 36^4
   return 'BB-' + x.toString(36).toUpperCase().padStart(4, '0');

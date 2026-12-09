@@ -68,3 +68,8 @@ test('mensagem do pedido traz itens, total e código', () => {
   const t = orderText({ code: 'BB-1A2B' }, [{ name: 'Suco natural 500 ml', qty: 3, subtotalCents: 3870 }], 3870, CONFIG);
   assert.match(t, /BB-1A2B/); assert.match(t, /3× Suco natural 500 ml/); assert.match(t.replace(/\s/g, ' '), /R\$ 38,70/);
 });
+test('hoje sem horários restantes explica no campo da data', () => {
+  const now = new Date(2026, 11, 9, 14, 40); // quarta, último horário 14:30 já passou
+  const r = validate({ ...ok, date: '2026-12-09', time: '' }, CONFIG, now);
+  assert.match(r.errors.date, /Hoje não há mais horários/);
+});

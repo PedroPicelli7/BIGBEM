@@ -68,7 +68,7 @@ export function start({ reduce }) {
   /* "+": uma brasa voa até a sacola e a sacola pulsa */
   const bar = $('#bar-sacola');
   document.addEventListener('bb:added', e => {
-    const from = e.detail.getBoundingClientRect(), to = bar.getBoundingClientRect();
+    const from = e.detail.rect, to = bar.getBoundingClientRect();
     const cx = from.left + from.width / 2, cy = from.top + from.height / 2;
     const dot = document.createElement('span');
     dot.style.cssText = `position:fixed;z-index:60;left:${cx - 9}px;top:${cy - 9}px;width:18px;height:18px;border-radius:50%;background:#C8321E;box-shadow:0 0 0 4px rgba(200,50,30,.25);pointer-events:none`;

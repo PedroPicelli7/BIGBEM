@@ -33,6 +33,7 @@ export function validate(r, config, now) {
   if (!d) errors.date = 'Escolha uma data.';
   else if (d < startOfDay(now)) errors.date = 'Essa data já passou.';
   else if (!(config.hours[d.getDay()] || []).length) errors.date = `Fechado ${DAY_NAMES[d.getDay()]}.`.replace(/^./, c => c.toUpperCase());
+  else if (sameDay(d, now) && !slotsFor(r.date, config, now).length) errors.date = 'Hoje não há mais horários; escolha outro dia.';
   else if (!slotsFor(r.date, config, now).includes(r.time)) errors.time = 'Escolha um dos horários disponíveis.';
   const people = Number(r.people);
   if (!Number.isInteger(people) || people < 1) errors.people = 'Informe quantas pessoas.';
