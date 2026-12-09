@@ -11,7 +11,7 @@ Restaurante familiar: carnes, chapas na tábua de madeira, porções fartas para
 - **Cardápio claro**: categorias em abas, cada prato com imagem, quanto serve (1/2/4 pessoas), preço e botão "+".
 - **Duas saídas no fim**, sempre à mão por uma barra fixa no celular:
   1. **Reservar mesa**: dia, horário, nº de pessoas, nome, telefone → confirmação.
-  2. **Montar pedido antecipado** (estilo totem de fast-food): sacola → retirada no local ou "vou comer aí" → pagamento simulado (Pix) → tela de acompanhamento com botão **"Cheguei"** → status "na chapa".
+  2. **Montar pedido antecipado** (estilo totem de fast-food): sacola (só para comer no restaurante, sem retirada: decisão do Pedro em 09-12) → pagamento simulado (Pix) → tela de acompanhamento com botão **"Cheguei"** → status "na chapa".
 - Motion mínimo e com propósito: entrada da porção, pratos surgindo ao trocar de aba, "+" voando para a sacola, contador da sacola pulsando, passos do preparo. Nada que trave o celular.
 - Respeitar "reduzir movimento".
 

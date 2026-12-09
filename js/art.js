@@ -125,8 +125,16 @@ const SCENES = {
   'porcao-fritas': () => board(50, 80, 300, 180) + fries(132, 150, 1.4) + `<path d="M140 190 C 170 170, 230 172, 262 190" stroke="#F0B23A" stroke-width="16" fill="none" stroke-linecap="round" opacity=".9"/>` + `<g fill="#9A3A1E">${[150, 178, 206, 234, 254].map((x, i) => `<rect x="${x}" y="${170 + (i % 2) * 8}" width="11" height="9" rx="2"/>`).join('')}</g>`,
   'porcao-calabresa': () => board(50, 80, 300, 180) + plate(92, 100, 216, 140) + calabresa(120, 116, 1.25) + onions(150, 150, 1),
   'bebida-lata': can,
-  'bebida-suco': juice
+  'bebida-suco': juice,
+  salada: () => `<ellipse cx="200" cy="262" rx="140" ry="16" fill="#000" opacity=".25"/>
+    <path d="M70 150 Q200 330 330 150 Z" fill="#F7F3EA"/><ellipse cx="200" cy="150" rx="130" ry="34" fill="#EFE6D6"/>
+    <g fill="#5E9B3C">${[[120, 140, 34, 18, -20], [170, 128, 38, 20, 10], [230, 132, 36, 18, -10], [280, 146, 28, 15, 25], [150, 156, 30, 14, 30], [250, 158, 32, 14, -25]].map(([x, y, rx, ry, r]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${r} ${x} ${y})"/>`).join('')}</g>
+    <g fill="#83BE4F">${[[140, 132, 22, 10, 15], [205, 140, 26, 11, -15], [262, 136, 20, 9, 20]].map(([x, y, rx, ry, r]) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" transform="rotate(${r} ${x} ${y})"/>`).join('')}</g>
+    <g fill="#D23A2A">${[[160, 126], [222, 124], [276, 132], [190, 150]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13"/>`).join('')}</g>
+    <g fill="#F4E9C8">${[[130, 150], [246, 148]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="13" ry="10"/><ellipse cx="${x}" cy="${y}" rx="6" ry="5" fill="#F2C94C"/>`).join('')}</g>
+    <g fill="none" stroke="#B98BC4" stroke-width="4">${[[205, 120], [258, 152]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="14" ry="7"/>`).join('')}</g>`
 };
+export const SCENE_IDS = Object.keys(SCENES);
 
 export function art(name) {
   const scene = SCENES[name] || SCENES['chapa-parmegiana'];

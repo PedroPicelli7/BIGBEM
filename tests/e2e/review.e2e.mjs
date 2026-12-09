@@ -2,10 +2,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 
 const ready = async (page, base) => { await page.goto(base); await page.waitForSelector('#pratos .prato'); };
-const payAndArrive = async (page, mode) => {
-  await page.click('[data-add="picanha"]');
+const payAndArrive = async page => {
+  await page.click('[data-add="parm-frango"]');
   await page.click('#bar-sacola');
-  if (mode) await page.check(`#sacola input[value="${mode}"]`);
   await page.click('#sacola [data-step-next]');
   await page.click('#sacola [data-step-next]');
 };
@@ -29,25 +28,22 @@ export const tests = {
   },
   'foco fica no + da sacola depois de somar': async (page, { base }) => {
     await ready(page, base);
-    await page.click('[data-add="picanha"]'); await page.click('#bar-sacola');
-    await page.click('#sacola [data-plus="picanha"]');
-    assert.equal(await page.evaluate(() => document.activeElement?.dataset?.plus), 'picanha');
+    await page.click('[data-add="parm-frango"]'); await page.click('#bar-sacola');
+    await page.click('#sacola [data-plus="parm-frango"]');
+    assert.equal(await page.evaluate(() => document.activeElement?.dataset?.plus), 'parm-frango');
   },
   'com pedido em andamento dá para começar outro': async (page, { base }) => {
     await ready(page, base);
     await payAndArrive(page);
     assert.ok(await page.$('#sacola [data-new-order]'), 'sem botão de novo pedido na etapa paga');
   },
-  'retirada fala em balcão, não em mesa': async (page, { base }) => {
-    await page.clock.install();
+  'sacola não oferece retirada: o pedido é para comer no restaurante': async (page, { base }) => {
     await ready(page, base);
-    await payAndArrive(page, 'retirar');
-    await page.click('#sacola [data-step-next]'); // cheguei
-    let txt = await page.textContent('#sacola');
-    assert.match(txt, /balcão/i); assert.doesNotMatch(txt, /mesa/i);
-    await page.clock.runFor(14000);
-    txt = await page.textContent('#sacola');
-    assert.match(txt, /Pronto/); assert.doesNotMatch(txt, /mesa/i);
+    await page.click('[data-add="parm-frango"]'); await page.click('#bar-sacola');
+    assert.equal(await page.locator('#sacola input[name="modo"]').count(), 0, 'ainda há escolha de modo');
+    const txt = await page.textContent('#sacola');
+    assert.doesNotMatch(txt, /retirar|viagem/i);
+    assert.match(txt, /comer no restaurante/i);
   },
   'hoje sem horários explica o motivo': async (page, { base }) => {
     await page.clock.setFixedTime(new Date(2026, 11, 9, 14, 40)); // quarta, almoço acabando
