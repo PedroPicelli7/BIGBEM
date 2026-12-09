@@ -18,7 +18,7 @@ export const tests = {
     await open(page, base);
     await page.click('[data-add="parmegiana"]');
     assert.equal(await page.textContent('#bar-count'), '1');
-    assert.equal(n(await page.textContent('#bar-total')), 'R$ 109,90');
+    assert.equal(n(await page.textContent('#bar-total')), 'R$ 129,90');
     await page.reload(); await page.waitForSelector('#pratos .prato');
     assert.equal(await page.textContent('#bar-count'), '1');
   },
@@ -27,14 +27,14 @@ export const tests = {
     await open(page, base);
     await page.click('#tabs [data-cat="bebidas"]');
     const names = await page.$$eval('#pratos .prato h3', els => els.map(e => e.textContent));
-    assert.ok(names.includes('Suco natural 500 ml'));
-    assert.ok(!names.includes('Picanha na chapa'));
+    assert.ok(names.includes('Suco de laranja 500 ml'));
+    assert.ok(!names.includes('Parmegiana de mignon'));
   },
 
   'pedido antecipado: pagar, cheguei, na chapa, pronto': async (page, { base }) => {
     await page.clock.install();
     await open(page, base);
-    await page.click('[data-add="picanha"]');
+    await page.click('[data-add="parm-frango"]');
     await page.click('#bar-sacola');
     await page.click('#sacola [data-step-next]'); // ir para pagamento
     assert.match(await page.textContent('#sacola'), /Pagamento simulado/);
@@ -96,5 +96,11 @@ export const tests = {
     await open(page, base, () => { Object.defineProperty(window, 'localStorage', { get() { throw new Error('blocked'); } }); });
     await page.click('[data-add="parmegiana"]');
     assert.equal(await page.textContent('#bar-count'), '1');
+  },
+
+  'prato sem número de pessoas não mostra "serve"': async (page, { base }) => {
+    await open(page, base);
+    await page.click('.tab:has-text("Bebidas")');
+    assert.equal(await page.locator('#pratos .serves').count(), 0);
   }
 };

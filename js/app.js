@@ -64,7 +64,7 @@ function renderDishes(animate) {
         <h3>${esc(d.name)}</h3>
         <p>${esc(d.desc)}</p>
         <div class="meta">
-          <span class="serves"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.6" fill="currentColor" opacity=".7"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" fill="currentColor"/><path d="M14 19c.2-2.4 1.6-4.2 3.8-4.2 2.3 0 3.2 1.8 3.2 4.2" fill="currentColor" opacity=".7"/></svg>${servesTxt(d.serves)}</span>
+          ${d.serves ? `<span class="serves"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="currentColor"/><circle cx="16.5" cy="9" r="2.6" fill="currentColor" opacity=".7"/><path d="M3 19c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5" fill="currentColor"/><path d="M14 19c.2-2.4 1.6-4.2 3.8-4.2 2.3 0 3.2 1.8 3.2 4.2" fill="currentColor" opacity=".7"/></svg>${servesTxt(d.serves)}</span>` : '<span></span>'}
           <span class="price-wrap"><span class="price">${formatBRL(d.priceCents)}</span>
           <button class="add" type="button" data-add="${d.id}" aria-label="Adicionar ${esc(d.name)}">+</button></span>
         </div>

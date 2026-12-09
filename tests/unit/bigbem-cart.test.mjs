@@ -7,10 +7,10 @@ const D = CONFIG.dishes;
 const mem = (init = {}) => { const m = { ...init }; return { getItem: k => (k in m ? m[k] : null), setItem: (k, v) => { m[k] = String(v); }, m }; };
 const broken = { getItem() { throw new Error('blocked'); }, setItem() { throw new Error('blocked'); } };
 
-test('3 sucos totalizam 3870 centavos', () => {
+test('3 sucos de laranja totalizam 4500 centavos', () => {
   let c = {};
   c = add(add(add(c, 'suco'), 'suco'), 'suco');
-  assert.equal(totalCents(c, D), 3870);
+  assert.equal(totalCents(c, D), 4500);
   assert.equal(count(c), 3);
 });
 test('add não altera a sacola original', () => {
@@ -24,7 +24,7 @@ test('remover até zero tira o item', () => {
 });
 test('lines traz nome, quantidade e subtotal', () => {
   const l = lines(add(add({}, 'parmegiana'), 'parmegiana'), D);
-  assert.deepEqual(l, [{ id: 'parmegiana', name: 'Filé à parmegiana na chapa', qty: 2, unitCents: 10990, subtotalCents: 21980 }]);
+  assert.deepEqual(l, [{ id: 'parmegiana', name: 'Parmegiana de mignon', qty: 2, unitCents: 12990, subtotalCents: 25980 }]);
 });
 test('load com storage que lança erro devolve sacola vazia', () => {
   assert.deepEqual(load(broken, D), {});

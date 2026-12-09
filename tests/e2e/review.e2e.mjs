@@ -3,7 +3,7 @@ import { readFileSync } from 'node:fs';
 
 const ready = async (page, base) => { await page.goto(base); await page.waitForSelector('#pratos .prato'); };
 const payAndArrive = async page => {
-  await page.click('[data-add="picanha"]');
+  await page.click('[data-add="parm-frango"]');
   await page.click('#bar-sacola');
   await page.click('#sacola [data-step-next]');
   await page.click('#sacola [data-step-next]');
@@ -28,9 +28,9 @@ export const tests = {
   },
   'foco fica no + da sacola depois de somar': async (page, { base }) => {
     await ready(page, base);
-    await page.click('[data-add="picanha"]'); await page.click('#bar-sacola');
-    await page.click('#sacola [data-plus="picanha"]');
-    assert.equal(await page.evaluate(() => document.activeElement?.dataset?.plus), 'picanha');
+    await page.click('[data-add="parm-frango"]'); await page.click('#bar-sacola');
+    await page.click('#sacola [data-plus="parm-frango"]');
+    assert.equal(await page.evaluate(() => document.activeElement?.dataset?.plus), 'parm-frango');
   },
   'com pedido em andamento dá para começar outro': async (page, { base }) => {
     await ready(page, base);
@@ -39,7 +39,7 @@ export const tests = {
   },
   'sacola não oferece retirada: o pedido é para comer no restaurante': async (page, { base }) => {
     await ready(page, base);
-    await page.click('[data-add="picanha"]'); await page.click('#bar-sacola');
+    await page.click('[data-add="parm-frango"]'); await page.click('#bar-sacola');
     assert.equal(await page.locator('#sacola input[name="modo"]').count(), 0, 'ainda há escolha de modo');
     const txt = await page.textContent('#sacola');
     assert.doesNotMatch(txt, /retirar|viagem/i);

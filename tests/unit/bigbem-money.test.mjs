@@ -15,7 +15,7 @@ test('every dish is well formed', () => {
   const ids = new Set();
   for (const d of CONFIG.dishes) {
     assert.ok(Number.isInteger(d.priceCents) && d.priceCents > 0, d.id);
-    assert.ok([1, 2, 3, 4].includes(d.serves), d.id);
+    assert.ok(d.serves === undefined || [1, 2, 3, 4].includes(d.serves), d.id);
     assert.ok(cats.has(d.cat), d.id);
     assert.ok(!ids.has(d.id), 'duplicate ' + d.id);
     ids.add(d.id);
