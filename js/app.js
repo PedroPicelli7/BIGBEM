@@ -18,7 +18,7 @@ const storage = store || memStore;
 
 let cart = Cart.load(storage, D);
 let cat = CONFIG.categories[0].id;
-let order = { step: 'sacola', mode: 'mesa', code: '', timers: [] };
+let order = { step: 'sacola', code: '', timers: [] };
 
 /* ---------- textos fixos vindos da configuração ---------- */
 const DAYS = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
@@ -136,9 +136,7 @@ function renderSacola() {
       return;
     }
     body.innerHTML = L.map(l => `<div class="line"><div><b>${esc(l.name)}</b><div class="ctl"><button type="button" data-minus="${l.id}" aria-label="Remover um ${esc(l.name)}">−</button><span>${l.qty}</span><button type="button" data-plus="${l.id}" aria-label="Adicionar mais um ${esc(l.name)}">+</button></div></div><span class="sub">${formatBRL(l.subtotalCents)}</span></div>`).join('') +
-      `<div class="seg" role="radiogroup" aria-label="Como você vai comer">
-        <label><input type="radio" name="modo" value="mesa" ${order.mode === 'mesa' ? 'checked' : ''}><span>Vou comer aí</span></label>
-        <label><input type="radio" name="modo" value="retirar" ${order.mode === 'retirar' ? 'checked' : ''}><span>Vou retirar</span></label></div>
+      `<p class="dine"><span aria-hidden="true">🍽</span> Pedido para comer no restaurante. Pague agora, avise quando chegar e a chapa já vai pro fogo.</p>
        <div class="total"><span>Total</span><b>${formatBRL(total)}</b></div>
        <button class="btn btn-brasa btn-full" type="button" data-step-next>${nextLabel('sacola')}</button>`;
   } else if (order.step === 'pagamento') {
@@ -151,12 +149,10 @@ function renderSacola() {
   } else {
     title.textContent = 'Seu pedido';
     const s = order.step;
-    const help = order.mode === 'retirar'
-      ? (s === 'pago' ? 'Ao chegar no balcão, toque em “Cheguei” e mostre o código.' : 'Mostre este código no balcão.')
-      : 'Mostre este código ao garçom.';
+    const help = 'Mostre este código ao garçom.';
     body.innerHTML = `<p class="code" aria-label="Código do pedido ${order.code}">${order.code}</p><p style="text-align:center;color:var(--mute)">${help}</p>
       ${trackHTML()}
-      <p class="status" role="status">${esc(statusText(s, order.mode))}</p>
+      <p class="status" role="status">${esc(statusText(s))}</p>
       ${s === 'pago' ? `<button class="btn btn-brasa btn-full" type="button" data-step-next style="margin-top:16px">${nextLabel('pago')}</button>` : ''}
       <button class="btn btn-dark btn-full" type="button" data-new-order style="margin-top:${s === 'pago' ? 10 : 16}px">${Cart.count(cart) ? `Fazer outro pedido (${Cart.count(cart)} na sacola)` : 'Fazer outro pedido'}</button>
       ${WHATS ? `<a class="btn btn-full" style="margin-top:10px;background:#EDE2D1;color:var(--ink)" target="_blank" rel="noopener" href="${esc(waLink(WHATS, orderText(order, Cart.lines(order.items, D), Cart.totalCents(order.items, D), CONFIG)))}">Enviar pedido pelo WhatsApp</a>` : ''}
@@ -183,7 +179,7 @@ $('#sacola').addEventListener('click', e => {
   const t = e.target;
   if (t.closest('[data-step-next]')) return advance();
   if (t.closest('[data-step-back]')) { order.step = 'sacola'; return renderSacola(); }
-  if (t.closest('[data-new-order]')) { order.timers.forEach(clearTimeout); order = { step: 'sacola', mode: 'mesa', code: '', timers: [] }; return renderSacola(); }
+  if (t.closest('[data-new-order]')) { order.timers.forEach(clearTimeout); order = { step: 'sacola', code: '', timers: [] }; return renderSacola(); }
   const m = t.closest('[data-minus]'), p = t.closest('[data-plus]');
   if (!m && !p) return;
   const id = (m || p).dataset[m ? 'minus' : 'plus'];
@@ -191,7 +187,6 @@ $('#sacola').addEventListener('click', e => {
   const back = $(`#sacola [data-${m ? 'minus' : 'plus'}="${id}"]`) || $(`#sacola [data-plus="${id}"]`) || $('#sacola [data-step-next]') || $('#sacola [data-close]');
   back?.focus({ preventScroll: true });
 });
-$('#sacola').addEventListener('change', e => { if (e.target.name === 'modo') order.mode = e.target.value; });
 
 /* ---------- abrir e fechar folhas ---------- */
 let opener = null;

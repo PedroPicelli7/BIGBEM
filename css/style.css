@@ -160,12 +160,6 @@ form .btn-full{margin-top:20px}
 .line .ctl span{min-width:22px;text-align:center;font-weight:600}
 .total{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 4px;font-weight:600}
 .total b{font:600 26px var(--display);color:var(--brasa)}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
-.seg label{display:flex;align-items:center;justify-content:center;min-height:48px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-weight:600;font-size:15px;cursor:pointer;text-align:center;padding:0 8px}
-.seg input{position:absolute;opacity:0;width:1px;height:1px}
-.seg input:checked+span{color:var(--brasa)}
-.seg label:has(input:checked){border-color:var(--brasa);background:#FFF4F1}
-.seg label:has(input:focus-visible){outline:3px solid var(--gold)}
 .empty-bag{text-align:center;padding:22px 0;color:var(--mute)}
 .pix{display:grid;justify-items:center;gap:10px;text-align:center;padding:10px 0}
 .pix svg{width:180px;height:180px;background:#fff;border-radius:12px;padding:10px;border:1px solid var(--line)}
@@ -214,3 +208,4 @@ form .btn-full{margin-top:20px}
   .bar-sacola span:first-child{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+.dine{margin-top:14px;padding:12px 14px;border-radius:12px;background:#FFF4F1;border:1px solid #F1C9BF;font-size:14px;line-height:1.45;color:var(--ink)}
